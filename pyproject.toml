@@ -1,12 +1,12 @@
 [project]
-name = "mitre-attack-mcp"
+name = "iflow-mcp_stoyky-mitre-attack-mcp"
 version = "1.0.2"
 description = "A Model-Context Protocol server for the MITRE ATT&CK knowledge base"
 authors = [
     {name = "stoyky"}
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 dependencies = [
 "annotated-types==0.7.0",
 "antlr4-python3-runtime==4.9.3",
@@ -122,10 +122,17 @@ dependencies = [
 
 
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
 
 [project.scripts]
 mitre-attack-mcp = "mitre_attack_mcp.server:main"
 
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mitre_attack_mcp*"]
